@@ -1,577 +1,296 @@
 <!DOCTYPE html>
-<html lang="de" data-tier="high">
+<html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>digi-line | Digitale Lösungen</title>
-<meta name="description" content="digi-line – Ihr Partner für Webentwicklung, App-Entwicklung, Cloud-Lösungen, KI-Integration und IT-Sicherheit. Premium digitale Dienste.">
+<meta name="description" content="digi-line – Ihr Partner für Webentwicklung, App-Entwicklung, Cloud, KI und IT-Sicherheit.">
 <link rel="canonical" href="https://digi-line.de/">
 <meta property="og:title" content="digi-line | Digitale Lösungen">
 <meta property="og:description" content="Premium digitale Dienste: Web, App, Cloud, KI, Sicherheit.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://digi-line.de/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="digi-line | Digitale Lösungen">
-<meta name="twitter:description" content="Premium digitale Dienste: Web, App, Cloud, KI, Sicherheit.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"digi-line","url":"https://digi-line.de","description":"Premium digitale Dienstleistungen"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"digi-line","url":"https://digi-line.de"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-/* ═══════════════ RESET & TOKENS ═══════════════ */
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --bg0:#050816;--bg1:#081120;--bg2:#0A1830;--bg3:#102646;
-  --glass-bg:rgba(255,255,255,0.10);--glass-blur:blur(20px);--glass-sat:saturate(180%);
-  --glass-bdr:1px solid rgba(255,255,255,0.25);
-  --glass-shd:0 8px 32px rgba(15,23,42,0.35),inset 0 1px 1px rgba(255,255,255,0.35),inset 0 -1px 1px rgba(0,0,0,0.15);
-  --r-card:24px;--r-pill:999px;
-  --cyan:#74F2FF;--aqua:#38E8FF;--turq:#2ADBC8;--blue:#5278FF;
-  --sapph:#305DFF;--vio:#786CFF;--lav:#A98DFF;--pink:#FF7BD5;
-  --coral:#FF9A8B;--mint:#8FFFD4;--ice:#DDF4FF;
-  --txt1:#f1f5f9;--txt2:#94a3b8;
-  --font:"Manrope",system-ui,sans-serif;
-  --sp-xs:clamp(.25rem,.5vw,.5rem);--sp-sm:clamp(.5rem,1vw,1rem);
-  --sp-md:clamp(1rem,2vw,2rem);--sp-lg:clamp(1.5rem,4vw,4rem);
-  --sp-xl:clamp(2rem,6vw,6rem);
-  --fs-xs:clamp(.7rem,.8vw+.4rem,.85rem);--fs-sm:clamp(.8rem,.9vw+.5rem,1rem);
-  --fs-b:clamp(.95rem,1.1vw+.5rem,1.15rem);--fs-md:clamp(1.1rem,1.4vw+.5rem,1.4rem);
-  --fs-lg:clamp(1.4rem,2vw+.5rem,2rem);--fs-xl:clamp(1.8rem,3vw+.5rem,3rem);
-  --fs-hero:clamp(2.2rem,5vw+.5rem,5rem);
-  --spring:linear(0,.038 1.6%,.154 3.4%,1.026 12.6%,1.166 15.2%,1.234 18%,1.221 21.6%,1.005 31.2%,.944 37%,1.013 56%,1);
-}
-html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
-body{font-family:var(--font);background:var(--bg0);color:var(--txt1);overflow-x:hidden;line-height:1.5}
-a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:4px}
-body.keyboard-nav :focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-body:not(.keyboard-nav) :focus{outline:none}
-
-/* ═══════════════ SKIP LINK ═══════════════ */
-.skip-link{position:absolute;top:-100%;left:50%;transform:translateX(-50%);background:var(--sapph);color:#fff;padding:8px 16px;border-radius:var(--r-pill);z-index:10000;font-size:var(--fs-sm);transition:top .2s}
-.skip-link:focus{top:8px}
-
-/* ═══════════════ ATMOSPHERE CANVAS ═══════════════ */
-#atmosphere{position:fixed;inset:0;z-index:0;pointer-events:none}
-
-/* ═══════════════ HEADER ═══════════════ */
-.hdr{position:fixed;top:0;left:0;right:0;z-index:1000;padding:var(--sp-sm) var(--sp-md);display:flex;align-items:center;justify-content:space-between;transition:background .4s,backdrop-filter .4s,-webkit-backdrop-filter .4s}
-.hdr.scrolled{background:rgba(5,8,22,.75);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%)}
-.logo{font-weight:800;font-size:var(--fs-lg);letter-spacing:-.02em;user-select:none}
-.logo span{background:linear-gradient(135deg,var(--cyan),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
-.nav-l{display:flex;gap:var(--sp-sm);align-items:center}
-.nav-l a,.nav-l button{font-size:var(--fs-sm);padding:6px 14px;border-radius:var(--r-pill);transition:background .3s,color .3s,transform .4s var(--spring);position:relative}
-.nav-l a:hover,.nav-l button:hover{background:rgba(255,255,255,.08);transform:scale(1.05)}
-.lang-btn{background:var(--glass-bg)!important;border:var(--glass-bdr);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);font-weight:600;font-size:var(--fs-xs)!important;min-width:42px;text-align:center}
-
-/* ═══════════════ HERO (STATE A) ═══════════════ */
-.hero{position:relative;z-index:1;min-height:100vh;min-height:100svh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--sp-xl) var(--sp-md);overflow:hidden}
-.hero-c{text-align:center;max-width:800px;position:relative;z-index:2}
-.hero h1{font-size:var(--fs-hero);font-weight:800;line-height:1.1;letter-spacing:-.03em;margin-bottom:var(--sp-md)}
-.hero h1 .gt{background:linear-gradient(135deg,var(--cyan),var(--vio),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 200%;animation:gshift 6s ease infinite}
-@keyframes gshift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.hero p{font-size:var(--fs-md);color:var(--txt2);max-width:560px;margin:0 auto var(--sp-lg)}
-.hero-cta{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:var(--r-pill);background:linear-gradient(135deg,var(--sapph),var(--vio));color:#fff;font-weight:600;font-size:var(--fs-b);box-shadow:0 4px 20px rgba(48,93,255,.4);transition:transform .5s var(--spring),box-shadow .3s;position:relative;overflow:hidden}
-.hero-cta:hover{transform:scale(1.06);box-shadow:0 6px 28px rgba(48,93,255,.55)}
-.hero-cta:active{transform:scale(.95)}
-
-/* Glass slabs flanking hero */
-.slab{position:absolute;top:50%;transform:translateY(-50%);width:clamp(60px,8vw,130px);height:clamp(200px,42vh,440px);border-radius:var(--r-card);background:var(--glass-bg);backdrop-filter:var(--glass-blur) var(--glass-sat);-webkit-backdrop-filter:var(--glass-blur) var(--glass-sat);border:var(--glass-bdr);box-shadow:var(--glass-shd);z-index:1;overflow:hidden;transition:transform 1s var(--spring),opacity .6s}
-.slab.l{left:clamp(8px,2vw,24px)}.slab.r{right:clamp(8px,2vw,24px)}
-.slab .hi{position:absolute;inset:0;background:radial-gradient(ellipse at var(--mx,50%) var(--my,30%),rgba(255,255,255,.15),transparent 60%);pointer-events:none}
-.slab .spin{position:absolute;inset:-50%;pointer-events:none}
-.slab .spin::before{content:'';position:absolute;inset:0;background:conic-gradient(from 0deg,transparent,rgba(116,242,255,.08),transparent,rgba(120,108,255,.08),transparent);animation:spin 14s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-/* Slab membrane bulge when birthing */
-.slab.birthing{animation:slab-bulge .9s ease both}
-@keyframes slab-bulge{0%{transform:translateY(-50%) scaleX(1)}25%{transform:translateY(-50%) scaleX(1.12)}40%{transform:translateY(-50%) scaleX(1.06)}60%{transform:translateY(-50%) scaleX(1.09)}100%{transform:translateY(-50%) scaleX(1)}}
-
-/* ═══════════════ SERVICES (STATE B-MATRIX) ═══════════════ */
-.svc-sec{position:relative;z-index:2;min-height:100vh;padding:var(--sp-xl) var(--sp-md);display:flex;flex-direction:column;align-items:center}
-.svc-hdg{font-size:var(--fs-xl);font-weight:800;margin-bottom:var(--sp-lg);text-align:center}
-.svc-hdg .gt{background:linear-gradient(135deg,var(--cyan),var(--lav));-webkit-background-clip:text;background-clip:text;color:transparent}
-
-/* Grid */
-.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(11rem,20vw,16rem),1fr));gap:var(--sp-md);width:100%;max-width:1200px;transition:all .6s var(--spring)}
-.svc-grid.state-detail{display:flex;justify-content:center;gap:var(--sp-sm);flex-wrap:nowrap;align-items:center;padding-top:80px}
-
-/* Service Block */
-.svc-blk{position:relative;border-radius:var(--r-card);background:var(--glass-bg);backdrop-filter:var(--glass-blur) var(--glass-sat);-webkit-backdrop-filter:var(--glass-blur) var(--glass-sat);border:var(--glass-bdr);box-shadow:var(--glass-shd);padding:var(--sp-lg) var(--sp-md);display:flex;flex-direction:column;align-items:center;gap:var(--sp-sm);cursor:pointer;transform-origin:center bottom;transition:transform .5s var(--spring),box-shadow .3s,width .6s var(--spring),max-height .6s var(--spring),padding .4s,opacity .4s;will-change:transform;overflow:hidden;outline:none}
-.svc-blk::before{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse at var(--mx,50%) var(--my,30%),rgba(255,255,255,.12),transparent 60%);pointer-events:none;opacity:0;transition:opacity .4s}
-.svc-blk:hover::before{opacity:1}
-.svc-blk:hover{transform:translateY(-4px) scale(var(--dock,1.02));box-shadow:0 12px 40px rgba(15,23,42,.45),inset 0 1px 1px rgba(255,255,255,.4),inset 0 -1px 1px rgba(0,0,0,.15)}
-.svc-blk:active{transform:scale(.96)}
-
-/* Birth animation */
-.svc-blk.born{animation:sbirth .9s var(--spring) both}
-@keyframes sbirth{0%{opacity:0;transform:scale(.3) translateY(60px);filter:blur(10px)}35%{opacity:1;transform:scale(1.1) translateY(-10px);filter:blur(0)}65%{transform:scale(.97) translateY(3px)}100%{transform:scale(1) translateY(0)}}
-
-/* Idle float */
-.svc-blk.float{animation:sfloat var(--float-dur,4s) ease-in-out infinite var(--float-del,0s)}
-@keyframes sfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-
-/* Detail-open side-stack mode */
-.svc-grid.state-detail .svc-blk{flex:0 0 clamp(70px,9vw,120px);max-height:clamp(80px,12vh,150px);padding:var(--sp-sm);border-radius:var(--r-card)}
-.svc-grid.state-detail .svc-blk .svc-sum,.svc-grid.state-detail .svc-blk .svc-nm{display:none}
-.svc-grid.state-detail .svc-blk .svc-ic{width:clamp(32px,4vw,44px);height:clamp(32px,4vw,44px);font-size:clamp(18px,2.5vw,26px)}
-.svc-grid.state-detail .svc-blk.active-blk{display:none}
-
-.svc-ic{width:clamp(48px,6vw,64px);height:clamp(48px,6vw,64px);border-radius:clamp(12px,1.5vw,16px);display:flex;align-items:center;justify-content:center;font-size:clamp(24px,3vw,32px);background:linear-gradient(135deg,rgba(116,242,255,.12),rgba(120,108,255,.12));color:var(--cyan);transition:transform .5s var(--spring),background .3s;flex-shrink:0}
-.svc-blk:hover .svc-ic{transform:scale(1.1);background:linear-gradient(135deg,rgba(116,242,255,.22),rgba(120,108,255,.22))}
-.svc-nm{font-weight:700;font-size:var(--fs-md);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.svc-sum{font-size:var(--fs-sm);color:var(--txt2);text-align:center;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.svc-badge{position:absolute;top:12px;right:12px;padding:2px 10px;border-radius:var(--r-pill);background:linear-gradient(135deg,var(--cyan),var(--vio));font-size:var(--fs-xs);font-weight:700;color:#fff;animation:bpulse 2s ease-in-out infinite}
-@keyframes bpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.8;transform:scale(1.05)}}
-
-/* ═══════════════ DETAIL PANEL (STATE C) ═══════════════ */
-.det-ov{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;background:rgba(5,8,22,.65);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s}
-.det-ov.open{opacity:1;pointer-events:auto}
-.det-pnl{width:min(90vw,720px);max-height:85vh;border-radius:var(--r-card);background:rgba(15,23,42,.88);backdrop-filter:blur(40px) saturate(220%);-webkit-backdrop-filter:blur(40px) saturate(220%);border:var(--glass-bdr);box-shadow:0 16px 64px rgba(0,0,0,.5),inset 0 1px 2px rgba(255,255,255,.3),inset 0 -1px 1px rgba(0,0,0,.15);padding:var(--sp-lg);overflow-y:auto;position:relative;transform:scale(.82) translateY(24px);opacity:0;transition:transform .6s var(--spring),opacity .4s}
-.det-ov.open .det-pnl{transform:scale(1) translateY(0);opacity:1}
-.det-pnl::before{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse at var(--mx,50%) var(--my,30%),rgba(255,255,255,.08),transparent 50%);pointer-events:none}
-.det-pnl::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 3px 3px 4px rgba(255,255,255,.2),inset -3px -3px 4px rgba(255,255,255,.12);pointer-events:none;z-index:1}
-.det-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--txt2);z-index:2;transition:background .3s,transform .5s var(--spring)}
-.det-close:hover{background:rgba(255,255,255,.18);transform:scale(1.1) rotate(90deg)}
-.det-ic{font-size:var(--fs-xl);margin-bottom:var(--sp-sm)}
-.det-title{font-size:var(--fs-lg);font-weight:800;margin-bottom:var(--sp-xs)}
-.det-desc{font-size:var(--fs-b);color:var(--txt2);line-height:1.7;margin-bottom:var(--sp-md)}
-.det-desc h3{color:var(--txt1);font-size:var(--fs-md);margin-bottom:var(--sp-xs);font-weight:700}
-.det-desc ul{margin:var(--sp-sm) 0;padding-left:1.2em}
-.det-desc li{margin-bottom:4px;color:var(--txt2)}
-.det-cta{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:var(--r-pill);background:linear-gradient(135deg,var(--sapph),var(--vio));color:#fff;font-weight:600;font-size:var(--fs-b);box-shadow:0 4px 16px rgba(48,93,255,.35);transition:transform .5s var(--spring),box-shadow .3s}
-.det-cta:hover{transform:scale(1.05);box-shadow:0 6px 24px rgba(48,93,255,.5)}
-
-/* ═══════════════ PERSISTENT CTA ═══════════════ */
-.pcta{position:fixed;bottom:var(--sp-sm);right:var(--sp-sm);z-index:900;padding:12px 24px;border-radius:var(--r-pill);background:linear-gradient(135deg,var(--sapph),var(--vio));color:#fff;font-weight:600;font-size:var(--fs-sm);box-shadow:0 4px 20px rgba(48,93,255,.45);transition:transform .5s var(--spring),box-shadow .3s;display:flex;align-items:center;gap:6px;animation:pcta-breathe 3s ease-in-out infinite}
-.pcta:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(48,93,255,.6)}
-.pcta:active{transform:scale(.94)}
-@keyframes pcta-breathe{0%,100%{box-shadow:0 4px 20px rgba(48,93,255,.45)}50%{box-shadow:0 4px 28px rgba(120,108,255,.6)}}
-@media(max-width:640px){.pcta{right:0;left:0;bottom:0;border-radius:0;justify-content:center;padding:14px 24px;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}}
-
-/* ═══════════════ FOOTER ═══════════════ */
-.ftr{position:relative;z-index:2;background:rgba(5,8,22,.95);padding:var(--sp-lg) var(--sp-md);text-align:center}
-.ftr-links{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--sp-sm);margin-bottom:var(--sp-sm)}
-.ftr-links a{font-size:var(--fs-sm);color:var(--txt2);transition:color .3s}
-.ftr-links a:hover{color:var(--cyan)}
-.ftr-copy{font-size:var(--fs-xs);color:var(--txt2)}
-
-/* ═══════════════ RIPPLE ═══════════════ */
-.rpl{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(116,242,255,.25),transparent 70%);pointer-events:none;transform:scale(0);animation:rplexp .8s ease-out forwards}
-@keyframes rplexp{to{transform:scale(4);opacity:0}}
-
-/* ═══════════════ SKELETON ═══════════════ */
-.gskel{border-radius:var(--r-card);background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.02));position:relative;overflow:hidden}
-.gskel::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);animation:shim 1.8s infinite}
-@keyframes shim{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
-
-/* ═══════════════ LOW TIER ═══════════════ */
-[data-tier="low"] .svc-blk,[data-tier="low"] .slab,[data-tier="low"] .det-pnl{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(30,41,59,.85)!important;box-shadow:0 4px 16px rgba(0,0,0,.3)!important}
-[data-tier="low"] .svc-blk.float{animation:none}
-[data-tier="low"] .svc-blk::before{display:none}
-[data-tier="low"] .slab .hi{display:none}
-[data-tier="low"] .slab .spin{display:none}
-
-/* ═══════════════ REDUCED MOTION ═══════════════ */
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-
-/* ═══════════════ RESPONSIVE ═══════════════ */
-@media(max-width:640px){
-  .nav-l a:not(.lang-btn){display:none}
-  .slab{width:clamp(36px,5vw,65px);height:clamp(120px,28vh,220px)}
-  .hero h1{font-size:var(--fs-xl)}
-  .svc-grid.state-detail{flex-wrap:wrap;gap:var(--sp-xs)}
-  .svc-grid.state-detail .svc-blk{flex:0 0 calc(33% - 8px)}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<a href="#main" class="skip-link">Zum Inhalt springen</a>
 
-<!-- SVG Filters -->
+<!-- ════════════════ SVG FILTERS (from liquid_orbs.html + menu.html) ════════════════ -->
 <svg style="position:absolute;width:0;height:0;opacity:0;pointer-events:none" aria-hidden="true">
-  <defs>
-    <filter id="glass-displace" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.004 0.008" numOctaves="2" result="turb">
-        <animate attributeName="baseFrequency" dur="20s" values="0.004 0.008;0.005 0.009;0.004 0.008" repeatCount="indefinite"/>
-      </feTurbulence>
-      <feDisplacementMap in="SourceGraphic" in2="turb" scale="20" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <filter id="fresnel" x="-10%" y="-10%" width="120%" height="120%">
-      <feMorphology in="SourceAlpha" result="exp" radius="3" operator="dilate"/>
-      <feGaussianBlur in="exp" result="blur" stdDeviation="2"/>
-      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-      <feColorMatrix values="1 0 0 0 0.08 0 1 0 0 0.08 0 0 1 0 0.08 0 0 0 0.55 0"/>
-    </filter>
-  </defs>
+
+  <!-- Round blob filter (liquid_orbs) -->
+  <filter id="round" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="10"/>
+    <feComponentTransfer result="threshold">
+      <feFuncA type="gamma" amplitude="80" exponent="10" offset="-2"/>
+    </feComponentTransfer>
+    <feComposite in="SourceGraphic" operator="atop"/>
+  </filter>
+
+  <!-- Glass blur distortion (menu.html) -->
+  <filter id="glass-blur" x="0" y="0" width="100%" height="100%" filterUnits="objectBoundingBox">
+    <feTurbulence type="fractalNoise" baseFrequency="0.003 0.007" numOctaves="1" result="turbulence">
+      <animate attributeName="baseFrequency" dur="15s" values="0.003 0.007;0.004 0.009;0.003 0.007" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="30" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+
+  <!-- Liquid glass filter (liquid_orbs — normal map + refraction) -->
+  <filter id="liquid-glass" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+    <!-- Background channel from SourceGraphic -->
+    <feComponentTransfer result="SourceBackground" in="SourceGraphic">
+      <feFuncR type="linear" slope="0.9" intercept="0.05"/>
+      <feFuncG type="linear" slope="0.9" intercept="0.05"/>
+      <feFuncB type="linear" slope="0.9" intercept="0.05"/>
+    </feComponentTransfer>
+
+    <!-- Mask from alpha -->
+    <feColorMatrix in="SourceGraphic" type="luminanceToAlpha" result="maskRaw"/>
+    <feGaussianBlur in="maskRaw" stdDeviation="1" result="maskBlur"/>
+    <feColorMatrix in="maskBlur" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 3 -1" result="SourceMask"/>
+
+    <!-- Normal map via diffuse lighting -->
+    <feDiffuseLighting in="SourceMask" diffuseConstant="1" surfaceScale="80" result="lightRaw">
+      <feDistantLight azimuth="225" elevation="180"/>
+    </feDiffuseLighting>
+    <feColorMatrix in="lightRaw" type="luminanceToAlpha" result="lightAlpha"/>
+    <feColorMatrix in="lightAlpha" values="0 0 0 0 0.4 0 0 0 0 0.5 0 0 0 0 0.6 0 0 0 1 0" result="sideA"/>
+
+    <feDiffuseLighting in="SourceMask" diffuseConstant="0.5" surfaceScale="80" result="lightRaw2">
+      <feDistantLight azimuth="45" elevation="180"/>
+    </feDiffuseLighting>
+    <feColorMatrix in="lightRaw2" type="luminanceToAlpha" result="lightAlpha2"/>
+    <feColorMatrix in="lightAlpha2" values="0 0 0 0 0.8 0 0 0 0 0.6 0 0 0 0 1 0 0 0 0.7 0" result="sideB"/>
+
+    <feBlend in="sideB" mode="screen" result="normMap"/>
+    <feBlend in="sideA" mode="screen" in2="normMap" result="normMap2"/>
+
+    <!-- Refraction via displacement -->
+    <feDisplacementMap result="refracted" in="SourceBackground" in2="normMap2" scale="60" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur in="refracted" stdDeviation="0.8" result="refractedBlur"/>
+
+    <!-- Composite with mask -->
+    <feComposite in="refractedBlur" in2="SourceMask" operator="in" result="glassBody"/>
+
+    <!-- Edge highlight -->
+    <feMorphology in="SourceMask" result="edgeDilate" radius="2" operator="dilate"/>
+    <feGaussianBlur in="edgeDilate" result="edgeBlur" stdDeviation="1.5"/>
+    <feComposite in="edgeBlur" in2="SourceMask" operator="out" result="edgeOut"/>
+    <feColorMatrix in="edgeOut" values="2 0 0 0 0.2 0 2 0 0 0.3 0 0 2 0 0.4 0 0 0 0.5 0" result="edgeHighlight"/>
+
+    <feBlend in="glassBody" mode="normal" result="withEdge"/>
+    <feBlend in="edgeHighlight" mode="screen" in2="withEdge"/>
+  </filter>
+
+  <!-- Fresnel edge filter (liquid_orbs) -->
+  <filter id="fresnel" x="-5%" y="-5%" width="110%" height="110%">
+    <feMorphology in="SourceAlpha" result="morphed" radius="3" operator="dilate"/>
+    <feGaussianBlur in="morphed" result="blurred" stdDeviation="2"/>
+    <feComposite in="SourceGraphic" operator="over" in2="blurred"/>
+    <feColorMatrix values="1.5 0 0 0 0.1 0 1.5 0 0 0.15 0 0 1.5 0 0.2 0 0 0 0.6 0"/>
+  </filter>
+
+  <!-- Subtle displacement for glass panels -->
+  <filter id="glass-shimmer" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.005 0.01" numOctaves="2" result="noise">
+      <animate attributeName="baseFrequency" dur="20s" values="0.005 0.01;0.006 0.012;0.005 0.01" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
 </svg>
 
-<canvas id="atmosphere" aria-hidden="true"></canvas>
+<!-- ════════════════ WEBGL CANVAS (liquid-glass-webgl style) ════════════════ -->
+<canvas id="webgl-bg" aria-hidden="true"></canvas>
 
-<!-- HEADER -->
-<header class="hdr" role="banner">
+<!-- ════════════════ SKIP LINK ════════════════ -->
+<a href="#main" class="skip-link">Zum Inhalt springen</a>
+
+<!-- ════════════════ HEADER ════════════════ -->
+<header class="site-header">
   <div class="logo">digi<span>line</span></div>
-  <nav class="nav-l" aria-label="Hauptnavigation">
+  <nav class="header-nav" aria-label="Hauptnavigation">
     <a href="#services" data-i18n="nav.services">Leistungen</a>
     <a href="#about" data-i18n="nav.about">Über uns</a>
     <a href="#contact" data-i18n="nav.contact">Kontakt</a>
-    <a href="#privacy" data-i18n="nav.privacy">Datenschutz</a>
-    <a href="#tos" data-i18n="nav.tos">AGB</a>
-    <button class="lang-btn" id="langBtn" aria-label="Sprache wechseln">EN</button>
+    <button class="lang-toggle" id="langToggle" aria-label="Sprache wechseln">EN</button>
   </nav>
 </header>
 
-<!-- HERO -->
+<!-- ════════════════ HERO ════════════════ -->
 <section class="hero" id="hero">
-  <div class="slab l" aria-hidden="true"><div class="hi"></div><div class="spin"></div></div>
-  <div class="slab r" aria-hidden="true"><div class="hi"></div><div class="spin"></div></div>
-  <div class="hero-c" id="main">
-    <h1><span class="gt" data-i18n="hero.title">Digitale Lösung.<br>Flüssig. Lebendig.</span></h1>
-    <p data-i18n="hero.sub">Wir gestalten Technologie, die sich anfühlt — nicht nur funktioniert. Premium digitale Dienste mit lebendiger Präzision.</p>
-    <button class="hero-cta" id="heroCta" data-i18n="hero.cta">Leistungen entdecken →</button>
+  <!-- Frosted glass card (from Frosted Glass Card.md) -->
+  <div class="hero-glass-card">
+    <div class="glass-card-bg"></div>
+    <div class="glass-card-content">
+      <h1 class="hero-title" id="main">
+        <span class="gradient-text" data-i18n="hero.title">Digitale Lösung.<br>Flüssig. Lebendig.</span>
+      </h1>
+      <p class="hero-sub" data-i18n="hero.sub">Wir gestalten Technologie, die sich anfühlt — nicht nur funktioniert.</p>
+      <button class="hero-cta" id="heroCta" data-i18n="hero.cta">Leistungen entdecken</button>
+    </div>
+  </div>
+
+  <!-- Glass slabs flanking hero (3 layers from menu.html) -->
+  <div class="glass-slab slab-left" aria-hidden="true">
+    <div class="slab-bend"></div>
+    <div class="slab-face"></div>
+    <div class="slab-edge"></div>
+  </div>
+  <div class="glass-slab slab-right" aria-hidden="true">
+    <div class="slab-bend"></div>
+    <div class="slab-face"></div>
+    <div class="slab-edge"></div>
   </div>
 </section>
 
-<!-- SERVICES -->
-<section class="svc-sec" id="services" aria-labelledby="svc-hdg">
-  <h2 class="svc-hdg" id="svc-hdg"><span class="gt" data-i18n="services.heading">Unsere Leistungen</span></h2>
-  <div class="svc-grid" id="grid" role="list"></div>
+<!-- ════════════════ SERVICES — Mac Dock + Expanding Cards ════════════════ -->
+<section class="services-section" id="services">
+  <h2 class="section-heading"><span class="gradient-text" data-i18n="services.heading">Unsere Leistungen</span></h2>
+
+  <!-- Mac Dock Magnification (from Mac Dock Magnify Effect.md) -->
+  <nav class="dock" aria-label="Service-Navigation">
+    <div class="dock-bar">
+      <button class="dock-icon" data-svc="webentwicklung" aria-label="Webentwicklung">
+        <span class="dock-img">🌐</span>
+        <span class="dock-label">Web</span>
+      </button>
+      <button class="dock-icon" data-svc="app-entwicklung" aria-label="App-Entwicklung">
+        <span class="dock-img">📱</span>
+        <span class="dock-label">App</span>
+      </button>
+      <button class="dock-icon" data-svc="cloud-loesungen" aria-label="Cloud-Lösungen">
+        <span class="dock-img">☁️</span>
+        <span class="dock-label">Cloud</span>
+      </button>
+      <button class="dock-icon" data-svc="ki-integration" aria-label="KI-Integration">
+        <span class="dock-img">🧠</span>
+        <span class="dock-label">KI</span>
+        <span class="dock-badge">NEW</span>
+      </button>
+      <button class="dock-icon" data-svc="it-sicherheit" aria-label="IT-Sicherheit">
+        <span class="dock-img">🔒</span>
+        <span class="dock-label">Security</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Expanding Cards (from Expanding Cards.md) -->
+  <div class="expanding-cards" id="expandingCards">
+    <!-- Populated by JS -->
+  </div>
 </section>
 
-<!-- DETAIL OVERLAY -->
-<div class="det-ov" id="detOv" role="dialog" aria-modal="true" aria-label="Servicedetail">
-  <div class="det-pnl" id="detPnl">
-    <button class="det-close" id="detClose" aria-label="Schließen">✕</button>
-    <div id="detBody"></div>
+<!-- ════════════════ DRAGGABLE GLASS PANEL (from menu.html) ════════════════ -->
+<div class="glass-panel-draggable" id="glassPanel">
+  <div class="gp-bend"></div>
+  <div class="gp-face"></div>
+  <div class="gp-edge"></div>
+  <div class="gp-content">
+    <div class="gp-header">
+      <h3 data-i18n="panel.title">Schnellzugriff</h3>
+      <button class="gp-toggle" id="gpToggle" aria-label="Panel umschalten">⋯</button>
+    </div>
+    <!-- OS-like widgets (from glassmorphism.md) -->
+    <div class="gp-widgets" id="gpWidgets">
+      <div class="gp-widget weather-widget">
+        <div class="gw-icon">☀️</div>
+        <div class="gw-info">
+          <span class="gw-temp">22°C</span>
+          <span class="gw-label" data-i18n="panel.weather">Berlin</span>
+        </div>
+      </div>
+      <div class="gp-widget status-widget">
+        <div class="gw-icon">⚡</div>
+        <div class="gw-info">
+          <span class="gw-temp">99.9%</span>
+          <span class="gw-label" data-i18n="panel.uptime">Uptime</span>
+        </div>
+      </div>
+      <div class="gp-widget security-widget">
+        <div class="gw-icon">🛡️</div>
+        <div class="gw-info">
+          <span class="gw-temp" data-i18n="panel.secure">Aktiv</span>
+          <span class="gw-label" data-i18n="panel.security">Sicherheit</span>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- PERSISTENT CTA -->
-<a href="#services" class="pcta" id="pcta"><span data-i18n="cta.new">Neu: KI-Integration</span><span>→</span></a>
+<!-- ════════════════ ABOUT — Frosted Glass Cards ════════════════ -->
+<section class="about-section" id="about">
+  <h2 class="section-heading"><span class="gradient-text" data-i18n="about.heading">Warum digi-line</span></h2>
+  <div class="about-cards">
+    <div class="about-card">
+      <div class="about-card-glass"></div>
+      <div class="about-card-edge"></div>
+      <div class="about-card-content">
+        <span class="about-icon">💎</span>
+        <h3 data-i18n="about.precision">Präzision</h3>
+        <p data-i18n="about.precision.desc">Jedes Pixel, jede Animation, jede Interaktion ist bewusst gestaltet.</p>
+      </div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-glass"></div>
+      <div class="about-card-edge"></div>
+      <div class="about-card-content">
+        <span class="about-icon">🌊</span>
+        <h3 data-i18n="about.fluid">Fluidität</h3>
+        <p data-i18n="about.fluid.desc">Technologie, die fließt — nicht stockt. Natürliche Bewegung überall.</p>
+      </div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-glass"></div>
+      <div class="about-card-edge"></div>
+      <div class="about-card-content">
+        <span class="about-icon">🔬</span>
+        <h3 data-i18n="about.depth">Tiefe</h3>
+        <p data-i18n="about.depth.desc">Glasklar transparent. Mehrschichtig. Echtes optisches Volumen.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-<!-- FOOTER -->
-<footer class="ftr" role="contentinfo">
-  <nav class="ftr-links" aria-label="Footer-Navigation">
-    <a href="#services" data-i18n="nav.services">Leistungen</a>
-    <a href="#about" data-i18n="nav.about">Über uns</a>
-    <a href="#contact" data-i18n="nav.contact">Kontakt</a>
-    <a href="#privacy" data-i18n="nav.privacy">Datenschutz</a>
-    <a href="#tos" data-i18n="nav.tos">AGB</a>
-    <button class="lang-btn" id="langBtn2" aria-label="Sprache wechseln">EN</button>
-  </nav>
-  <p class="ftr-copy">&copy; 2026 digi-line. <span data-i18n="footer.rights">Alle Rechte vorbehalten.</span></p>
+<!-- ════════════════ CONTACT — Neumorphism Search Bar ════════════════ -->
+<section class="contact-section" id="contact">
+  <h2 class="section-heading"><span class="gradient-text" data-i18n="contact.heading">Kontakt</span></h2>
+  <div class="neu-form-wrapper">
+    <div class="neu-finder" id="neuFinder">
+      <div class="neu-outer">
+        <div class="neu-inner">
+          <div class="neu-icon" id="neuIcon"></div>
+          <input class="neu-input" type="text" data-i18n-placeholder="contact.placeholder" placeholder="Ihre Nachricht..." id="neuInput" aria-label="Nachricht eingeben"/>
+        </div>
+      </div>
+    </div>
+    <button class="contact-cta" data-i18n="contact.send">Senden</button>
+  </div>
+</section>
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">digi<span>line</span></div>
+      <p data-i18n="footer.tagline">Digitale Lösung. Flüssig. Lebendig.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer-Navigation">
+      <a href="#services" data-i18n="nav.services">Leistungen</a>
+      <a href="#about" data-i18n="nav.about">Über uns</a>
+      <a href="#contact" data-i18n="nav.contact">Kontakt</a>
+      <a href="#privacy" data-i18n="nav.privacy">Datenschutz</a>
+      <a href="#tos" data-i18n="nav.tos">AGB</a>
+    </nav>
+    <p class="footer-copy">&copy; 2026 digi-line. <span data-i18n="footer.rights">Alle Rechte vorbehalten.</span></p>
+  </div>
 </footer>
 
-<script>
-(function(){
-"use strict";
-
-/* ═══════════════════════════════════════════════════════════════
-   CONFIG — single source of truth for services
-   ═══════════════════════════════════════════════════════════════ */
-var SERVICES=[
-  {id:"webentwicklung",icon:"🌐",isNew:false,
-   name:{de:"Webentwicklung",en:"Web Development"},
-   summary:{de:"Moderne, performante Webanwendungen mit flüssigen Interaktionen und pixel-perfektem Design.",en:"Modern, performant web applications with fluid interactions and pixel-perfect design."},
-   detail:{de:"<h3>Vollumfängliche Webentwicklung</h3><p>Wir entwickeln Webanwendungen, die nicht nur funktionieren, sondern begeistern. Von responsiven Landingpages bis zu komplexen Single-Page-Anwendungen.</p><ul><li>Progressive Web Apps</li><li>Performance-Optimierung</li><li>Barrierefreie Oberflächen</li><li>SEO &amp; Core Web Vitals</li></ul>",
-           en:"<h3>Full-Stack Web Development</h3><p>We build web applications that don't just work — they delight. From responsive landing pages to complex single-page applications.</p><ul><li>Progressive Web Apps</li><li>Performance Optimization</li><li>Accessible Interfaces</li><li>SEO &amp; Core Web Vitals</li></ul>"},
-   ctaHref:"https://digi-line.de/webentwicklung",ctaText:{de:"Jetzt starten",en:"Get started"}},
-  {id:"app-entwicklung",icon:"📱",isNew:false,
-   name:{de:"App-Entwicklung",en:"App Development"},
-   summary:{de:"Native und Cross-Platform Apps mit flüssigen Gesten und lebendiger Benutzeroberfläche.",en:"Native and cross-platform apps with fluid gestures and a living interface."},
-   detail:{de:"<h3>App-Entwicklung neu definiert</h3><p>Mobilität bedeutet Bewegung — Ihre App sollte sich genauso anfühlen. Wir entwickeln für iOS, Android und das Web.</p><ul><li>iOS &amp; Android nativ</li><li>React Native / Flutter</li><li>Gestenbasierte UIs</li><li>Offline-First Architektur</li></ul>",
-           en:"<h3>App Development Redefined</h3><p>Mobility means motion — your app should feel the same. We develop for iOS, Android, and the web.</p><ul><li>iOS &amp; Android native</li><li>React Native / Flutter</li><li>Gesture-based UIs</li><li>Offline-First Architecture</li></ul>"},
-   ctaHref:"https://digi-line.de/app-entwicklung",ctaText:{de:"Projekt starten",en:"Start project"}},
-  {id:"cloud-loesungen",icon:"☁️",isNew:false,
-   name:{de:"Cloud-Lösungen",en:"Cloud Solutions"},
-   summary:{de:"Skalierbare Infrastruktur, die mit Ihrem Unternehmen wächst — sicher und effizient.",en:"Scalable infrastructure that grows with your business — secure and efficient."},
-   detail:{de:"<h3>Cloud-Infrastruktur mit Persönlichkeit</h3><p>Die Cloud ist das Fundament Ihrer digitalen Zukunft. Wir entwerfen Architekturen, die elastisch reagieren und automatisch skalieren.</p><ul><li>AWS / Azure / GCP</li><li>Infrastructure as Code</li><li>CI/CD Pipelines</li><li>Kostenoptimierung</li></ul>",
-           en:"<h3>Cloud Infrastructure with Personality</h3><p>The cloud is the foundation of your digital future. We design architectures that respond elastically and scale automatically.</p><ul><li>AWS / Azure / GCP</li><li>Infrastructure as Code</li><li>CI/CD Pipelines</li><li>Cost Optimization</li></ul>"},
-   ctaHref:"https://digi-line.de/cloud",ctaText:{de:"Mehr erfahren",en:"Learn more"}},
-  {id:"ki-integration",icon:"🧠",isNew:true,
-   name:{de:"KI-Integration",en:"AI Integration"},
-   summary:{de:"Intelligente Automatisierung und KI-gestützte Prozesse für Ihr Unternehmen. Neu!",en:"Intelligent automation and AI-driven processes for your business. New!"},
-   detail:{de:"<h3>KI-Integration — Die Zukunft ist jetzt</h3><p>Künstliche Intelligenz ist ein Werkzeug. Wir integrieren KI in Ihre Prozesse — von Chatbots über Dokumentenanalyse bis zur prädiktiven Wartung.</p><ul><li>LLM &amp; Chatbot-Integration</li><li>Dokumentenverarbeitung</li><li>Prädiktive Analytik</li><li>Ethik &amp; Compliance</li></ul>",
-           en:"<h3>AI Integration — The Future is Now</h3><p>Artificial intelligence is a tool. We integrate AI into your processes — from chatbots and document analysis to predictive maintenance.</p><ul><li>LLM &amp; Chatbot Integration</li><li>Document Processing</li><li>Predictive Analytics</li><li>Ethics &amp; Compliance</li></ul>"},
-   ctaHref:"https://digi-line.de/ki-integration",ctaText:{de:"KI entdecken",en:"Explore AI"}},
-  {id:"it-sicherheit",icon:"🔒",isNew:false,
-   name:{de:"IT-Sicherheit",en:"IT Security"},
-   summary:{de:"Umfassender Schutz für Ihre digitale Infrastruktur — proaktiv und zuverlässig.",en:"Comprehensive protection for your digital infrastructure — proactive and reliable."},
-   detail:{de:"<h3>Sicherheit als Fundament</h3><p>Ohne Sicherheit keine Innovation. Wir schützen Ihre Systeme mit modernsten Methoden — von Penetration-Testing über Security-by-Design bis zur 24/7-Überwachung.</p><ul><li>Penetration Testing</li><li>Security-by-Design</li><li>24/7 Monitoring</li><li>Compliance &amp; Audits</li></ul>",
-           en:"<h3>Security as Foundation</h3><p>No innovation without security. We protect your systems with state-of-the-art methods — from penetration testing to 24/7 monitoring.</p><ul><li>Penetration Testing</li><li>Security-by-Design</li><li>24/7 Monitoring</li><li>Compliance &amp; Audits</li></ul>"},
-   ctaHref:"https://digi-line.de/it-sicherheit",ctaText:{de:"Absichern lassen",en:"Get protected"}}
-];
-
-/* ═══════════════ I18N ═══════════════ */
-var DICT={
-  de:{"nav.services":"Leistungen","nav.about":"Über uns","nav.contact":"Kontakt","nav.privacy":"Datenschutz","nav.tos":"AGB","hero.title":"Digitale Lösung.<br>Flüssig. Lebendig.","hero.sub":"Wir gestalten Technologie, die sich anfühlt — nicht nur funktioniert. Premium digitale Dienste mit lebendiger Präzision.","hero.cta":"Leistungen entdecken →","services.heading":"Unsere Leistungen","cta.new":"Neu: KI-Integration","footer.rights":"Alle Rechte vorbehalten."},
-  en:{"nav.services":"Services","nav.about":"About","nav.contact":"Contact","nav.privacy":"Privacy","nav.tos":"Terms","hero.title":"Digital Solution.<br>Fluid. Alive.","hero.sub":"We craft technology that feels — not just functions. Premium digital services with living precision.","hero.cta":"Discover Services →","services.heading":"Our Services","cta.new":"New: AI Integration","footer.rights":"All rights reserved."}
-};
-var lang=(function(){try{return localStorage.getItem('dl-lang')||'de'}catch(e){return'de'}})();
-function t(k){return(DICT[lang]&&DICT[lang][k])||(DICT.de[k])||k}
-function applyI18n(){
-  document.documentElement.lang=lang;
-  document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(k)el.innerHTML=t(k)});
-  document.querySelectorAll('#langBtn,#langBtn2').forEach(function(b){b.textContent=lang==='de'?'EN':'DE'});
-  renderGrid();
-  var ns=SERVICES.find(function(s){return s.isNew});
-  if(ns){document.querySelector('#pcta span').textContent=t('cta.new')}
-}
-function toggleLang(){lang=lang==='de'?'en':'de';try{localStorage.setItem('dl-lang',lang)}catch(e){}applyI18n()}
-document.getElementById('langBtn').onclick=toggleLang;
-document.getElementById('langBtn2').onclick=toggleLang;
-
-/* ═══════════════ DEVICE TIER ═══════════════ */
-var tier=(function(){
-  var lo=false;
-  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)lo=true;
-  if(navigator.deviceMemory&&navigator.deviceMemory<4)lo=true;
-  if(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)lo=true;
-  if(navigator.connection){if(navigator.connection.saveData)lo=true;if(['slow-2g','2g','3g'].indexOf(navigator.connection.effectiveType)!==-1)lo=true}
-  if(!CSS.supports('backdrop-filter','blur(1px)')&&!CSS.supports('-webkit-backdrop-filter','blur(1px)'))lo=true;
-  document.documentElement.setAttribute('data-tier',lo?'low':'high');
-  return lo?'low':'high';
-})();
-
-/* ═══════════════ SPRING PHYSICS ═══════════════ */
-function Spring(v,k,d){this.v=v||0;this.vel=0;this.tgt=v||0;this.k=k||.15;this.d=d||.82}
-Spring.prototype.step=function(){var f=(this.tgt-this.v)*this.k;this.vel=(this.vel+f)*this.d;this.v+=this.vel;if(Math.abs(this.vel)<.001&&Math.abs(this.tgt-this.v)<.001){this.v=this.tgt;this.vel=0}return this.v};
-Spring.prototype.set=function(t){this.tgt=t};
-
-/* ═══════════════ ATMOSPHERIC BACKGROUND ═══════════════ */
-var aC=document.getElementById('atmosphere'),aX=aC.getContext('2d'),aW,aH;
-var aParts=[],aT=0,mG={x:0,y:0},scrollE=new Spring(0,.08,.92),lastSY=0;
-function resizeA(){aW=aC.width=window.innerWidth;aH=aC.height=window.innerHeight}
-resizeA();window.addEventListener('resize',resizeA);
-for(var pi=0;pi<70;pi++)aParts.push({x:Math.random()*3e3,y:Math.random()*2e3,r:Math.random()*2+.4,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.18,a:Math.random()*.35+.08,h:Math.random()>.5?190:260});
-
-function drawA(){
-  aT+=.004;scrollE.step();
-  aX.fillStyle='#050816';aX.fillRect(0,0,aW,aH);
-
-  // Aurora blobs
-  var blobs=[
-    {cx:aW*.3,cy:aH*.3,r:aW*.35,c1:'rgba(48,93,255,0.055)',c2:'rgba(48,93,255,0)'},
-    {cx:aW*.7,cy:aH*.6,r:aW*.3,c1:'rgba(120,108,255,0.045)',c2:'rgba(120,108,255,0)'},
-    {cx:aW*.5,cy:aH*.8,r:aW*.25,c1:'rgba(255,123,213,0.035)',c2:'rgba(255,123,213,0)'},
-    {cx:aW*.2+Math.sin(aT*.5)*80,cy:aH*.5,r:aW*.22,c1:'rgba(42,219,200,0.04)',c2:'rgba(42,219,200,0)'},
-    {cx:aW*.8+Math.cos(aT*.3)*60,cy:aH*.2,r:aW*.18,c1:'rgba(143,255,212,0.03)',c2:'rgba(143,255,212,0)'}
-  ];
-  for(var bi=0;bi<blobs.length;bi++){var b=blobs[bi],gx=b.cx+Math.sin(aT+bi*2)*60,gy=b.cy+Math.cos(aT*.7+bi)*40,g=aX.createRadialGradient(gx,gy,0,gx,gy,Math.max(1,b.r));g.addColorStop(0,b.c1);g.addColorStop(1,b.c2);aX.fillStyle=g;aX.fillRect(0,0,aW,aH)}
-
-  // Light shafts
-  aX.save();aX.globalAlpha=.02+Math.sin(aT*.3)*.008;aX.fillStyle='#74F2FF';aX.beginPath();aX.moveTo(aW*.4,0);aX.lineTo(aW*.6,0);aX.lineTo(aW*.55,aH);aX.lineTo(aW*.45,aH);aX.fill();aX.restore();
-
-  // Caustic lines
-  aX.save();aX.globalAlpha=.012;aX.strokeStyle='#74F2FF';aX.lineWidth=1;
-  for(var ci=0;ci<6;ci++){aX.beginPath();var sy2=aH*.08+ci*aH*.16;for(var cx2=0;cx2<aW;cx2+=4){var cy2=sy2+Math.sin(cx2*.005+aT*.8+ci*1.5)*28+Math.sin(cx2*.01+aT)*14;if(cx2===0)aX.moveTo(cx2,cy2);else aX.lineTo(cx2,cy2)}aX.stroke()}
-  aX.restore();
-
-  // Particles
-  for(var pi2=0;pi2<aParts.length;pi2++){var p=aParts[pi2];p.x+=p.vx+scrollE.v*.015;p.y+=p.vy;if(p.x<0)p.x=aW;if(p.x>aW)p.x=0;if(p.y<0)p.y=aH;if(p.y>aH)p.y=0;aX.beginPath();aX.arc(p.x,p.y,p.r,0,Math.PI*2);aX.fillStyle='hsla('+p.h+',80%,70%,'+(p.a+Math.sin(aT*2+pi2)*.04)+')';aX.fill()}
-
-  // Mouse glow
-  var mg=aX.createRadialGradient(mG.x,mG.y,0,mG.x,mG.y,280);mg.addColorStop(0,'rgba(116,242,255,0.035)');mg.addColorStop(1,'rgba(116,242,255,0)');aX.fillStyle=mg;aX.fillRect(0,0,aW,aH);
-
-  requestAnimationFrame(drawA);
-}
-drawA();
-
-/* ═══════════════ POINTER TRACKING ═══════════════ */
-var pRaf=false;
-document.addEventListener('pointermove',function(e){mG.x=e.clientX;mG.y=e.clientY;if(!pRaf){pRaf=true;requestAnimationFrame(function(){pRaf=false;updHighlights(e.clientX,e.clientY)})}});
-function updHighlights(mx,my){
-  document.querySelectorAll('.slab .hi').forEach(function(h){var r=h.parentElement.getBoundingClientRect();h.style.setProperty('--mx',(mx-r.left)/r.width*100+'%');h.style.setProperty('--my',(my-r.top)/r.height*100+'%')});
-  document.querySelectorAll('.svc-blk').forEach(function(b){var r=b.getBoundingClientRect();b.style.setProperty('--mx',(mx-r.left)/r.width*100+'%');b.style.setProperty('--my',(my-r.top)/r.height*100+'%')});
-  var dp=document.getElementById('detPnl');if(dp){var r=dp.getBoundingClientRect();dp.style.setProperty('--mx',(mx-r.left)/r.width*100+'%');dp.style.setProperty('--my',(my-r.top)/r.height*100+'%')}
-}
-
-/* ═══════════════ SCROLL HANDLING ═══════════════ */
-window.addEventListener('scroll',function(){
-  var sy=window.scrollY||window.pageYOffset,delta=sy-lastSY;
-  scrollE.set(Math.min(Math.abs(delta)*.5,20));lastSY=sy;
-  var hdr=document.querySelector('.hdr');if(sy>60)hdr.classList.add('scrolled');else hdr.classList.remove('scrolled');
-  // Slabs fade out as user scrolls past hero
-  var heroH=document.getElementById('hero').getBoundingClientRect().height;
-  var slabs=document.querySelectorAll('.slab');
-  var ratio=Math.max(0,1-sy/(heroH*.6));
-  slabs[0].style.transform='translateY(-50%) translateX('+(ratio>-1?-120*(1-ratio):0)+'%)';slabs[0].style.opacity=ratio;
-  slabs[1].style.transform='translateY(-50%) translateX('+(ratio>-1?120*(1-ratio):0)+'%)';slabs[1].style.opacity=ratio;
-},{passive:true});
-setInterval(function(){scrollE.set(0)},100);
-
-/* ═══════════════ MAC DOCK MAGNIFY ═══════════════ */
-function applyDock(grid){
-  if(tier==='low')return;
-  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
-  var blks=grid.querySelectorAll('.svc-blk');
-  grid.addEventListener('pointermove',function(e){
-    blks.forEach(function(b){var r=b.getBoundingClientRect(),cx=r.left+r.width/2,dist=Math.abs(e.clientX-cx),mx2=240,s=1;if(dist<mx2)s=1+.18*(1-dist/mx2);b.style.setProperty('--dock',s.toFixed(3))})
-  });
-  grid.addEventListener('pointerleave',function(){blks.forEach(function(b){b.style.setProperty('--dock','1')})});
-}
-
-/* ═══════════════ STATE MACHINE ═══════════════ */
-// States: A=rest/hero, B=matrix grid, C=detail open, D=swap
-var state='A';
-var openId=null;
-var lastTriggerEl=null;
-var grid=document.getElementById('grid');
-var detOv=document.getElementById('detOv');
-
-function renderGrid(){
-  grid.innerHTML='';
-  SERVICES.forEach(function(svc,idx){
-    var blk=document.createElement('button');
-    blk.className='svc-blk';
-    blk.setAttribute('role','listitem');
-    blk.setAttribute('aria-label',svc.name[lang]+' – '+svc.summary[lang]);
-    blk.setAttribute('data-sid',svc.id);
-    blk.style.setProperty('--float-dur',(3.5+idx*.4)+'s');
-    blk.style.setProperty('--float-del',(idx*.3)+'s');
-    var h='<div class="svc-ic">'+svc.icon+'</div><div class="svc-nm">'+svc.name[lang]+'</div><div class="svc-sum">'+svc.summary[lang]+'</div>';
-    if(svc.isNew)h+='<div class="svc-badge">NEW</div>';
-    blk.innerHTML=h;
-    blk.addEventListener('click',function(e){
-      addRipple(blk,e);
-      lastTriggerEl=blk;
-      if(state==='C'&&openId!==svc.id){doSwap(svc.id)}
-      else{openDetail(svc.id)}
-    });
-    grid.appendChild(blk);
-  });
-  applyDock(grid);
-  // Trigger birth with IntersectionObserver
-  observeBirth();
-}
-
-function observeBirth(){
-  if(!('IntersectionObserver' in window))return;
-  var obs=new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if(entry.isIntersecting){
-        var blk=entry.target;
-        blk.classList.add('born');
-        blk.addEventListener('animationend',function handler(){
-          blk.classList.remove('born');
-          blk.classList.add('float');
-          blk.removeEventListener('animationend',handler);
-        },{once:true});
-        obs.unobserve(blk);
-      }
-    });
-  },{threshold:.12});
-  grid.querySelectorAll('.svc-blk').forEach(function(b){obs.observe(b)});
-}
-
-/* ═══════════════ OPEN DETAIL (A/B → C) ═══════════════ */
-function openDetail(svcId){
-  var svc=SERVICES.find(function(s){return s.id===svcId});
-  if(!svc)return;
-  openId=svcId;state='C';
-
-  // Trigger slab birth animation
-  triggerSlabBirth(svcId);
-
-  // Fill detail panel
-  var body=document.getElementById('detBody');
-  body.innerHTML='<div class="det-ic">'+svc.icon+'</div><div class="det-title">'+svc.name[lang]+'</div><div class="det-desc">'+svc.detail[lang]+'</div><a href="'+svc.ctaHref+'" class="det-cta" target="_blank" rel="noopener">'+svc.ctaText[lang]+' →</a>';
-
-  detOv.classList.add('open');
-
-  // Rearrange grid to side-stack
-  grid.classList.add('state-detail');
-  grid.querySelectorAll('.svc-blk').forEach(function(b){
-    if(b.getAttribute('data-sid')===svcId)b.classList.add('active-blk');
-    else b.classList.remove('active-blk');
-  });
-
-  document.getElementById('detClose').focus();
-  document.addEventListener('keydown',onDetKey);
-}
-
-function closeDetail(){
-  detOv.classList.remove('open');
-  grid.classList.remove('state-detail');
-  grid.querySelectorAll('.svc-blk').forEach(function(b){b.classList.remove('active-blk')});
-  openId=null;state='B';
-  document.removeEventListener('keydown',onDetKey);
-  if(lastTriggerEl)lastTriggerEl.focus();
-  lastTriggerEl=null;
-}
-
-/* ═══════════════ SWAP (C → D → C) ═══════════════ */
-function doSwap(newId){
-  // Quick close → reopen with new id
-  detOv.classList.remove('open');
-  // Rearrange side-stack for new id
-  grid.querySelectorAll('.svc-blk').forEach(function(b){
-    if(b.getAttribute('data-sid')===newId)b.classList.add('active-blk');
-    else b.classList.remove('active-blk');
-  });
-  setTimeout(function(){openDetail(newId)},180);
-}
-
-function onDetKey(e){
-  if(e.key==='Escape')closeDetail();
-}
-
-/* ═══════════════ SLAB BIRTH EFFECT ═══════════════ */
-function triggerSlabBirth(svcId){
-  if(tier==='low')return;
-  var idx=SERVICES.findIndex(function(s){return s.id===svcId});
-  var slab=idx<SERVICES.length/2?document.querySelector('.slab.l'):document.querySelector('.slab.r');
-  slab.classList.remove('birthing');
-  void slab.offsetWidth; // reflow
-  slab.classList.add('birthing');
-  slab.addEventListener('animationend',function(){slab.classList.remove('birthing')},{once:true});
-}
-
-/* ═══════════════ CLOSE HANDLERS ═══════════════ */
-document.getElementById('detClose').addEventListener('click',closeDetail);
-detOv.addEventListener('click',function(e){if(e.target===detOv)closeDetail()});
-
-/* ═══════════════ HERO CTA ═══════════════ */
-document.getElementById('heroCta').addEventListener('click',function(){document.getElementById('services').scrollIntoView({behavior:'smooth'})});
-
-/* ═══════════════ PERSISTENT CTA ═══════════════ */
-document.getElementById('pcta').addEventListener('click',function(e){
-  e.preventDefault();
-  var ns=SERVICES.find(function(s){return s.isNew});
-  if(ns){document.getElementById('services').scrollIntoView({behavior:'smooth'});setTimeout(function(){openDetail(ns.id)},600)}
-});
-
-/* ═══════════════ RIPPLE ═══════════════ */
-function addRipple(el,e){
-  if(tier==='low')return;
-  var r=el.getBoundingClientRect(),rp=document.createElement('span');rp.className='rpl';
-  var sz=Math.max(r.width,r.height);rp.style.width=rp.style.height=sz+'px';
-  rp.style.left=(e.clientX-r.left-sz/2)+'px';rp.style.top=(e.clientY-r.top-sz/2)+'px';
-  el.appendChild(rp);rp.addEventListener('animationend',function(){rp.remove()});
-}
-
-/* ═══════════════ JELLY CLICK ═══════════════ */
-if(tier==='high'){
-  document.addEventListener('pointerdown',function(e){
-    var btn=e.target.closest('.hero-cta,.det-cta,.pcta,.svc-blk');
-    if(!btn)return;btn.style.transition='transform .1s ease';btn.style.transform='scale(.93)';
-  });
-  document.addEventListener('pointerup',function(){
-    document.querySelectorAll('.hero-cta,.det-cta,.pcta,.svc-blk').forEach(function(b){
-      b.style.transition='transform .5s var(--spring,linear(0,.038 1.6%,.154 3.4%,1.026 12.6%,1.166 15.2%,1.234 18%,1.221 21.6%,1.005 31.2%,.944 37%,1.013 56%,1))';
-      b.style.transform='';
-    });
-  });
-}
-
-/* ═══════════════ KEYBOARD NAV DETECTION ═══════════════ */
-document.addEventListener('keydown',function(){document.body.classList.add('keyboard-nav')});
-document.addEventListener('mousedown',function(){document.body.classList.remove('keyboard-nav')});
-
-/* ═══════════════ INIT ═══════════════ */
-applyI18n();
-
-})();
-</script>
+<!-- ════════════════ SCRIPTS ════════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
